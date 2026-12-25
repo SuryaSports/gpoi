@@ -15,12 +15,13 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2057463481596104');
+fbq('set', 'autoConfig', false, '1571199241728350');
+fbq('init', '1571199241728350');
 fbq('track', 'PageView');
 </script>
 <noscript>
 <img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2057463481596104&ev=PageView&noscript=1"/>
+src="https://www.facebook.com/tr?id=1571199241728350&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
 
@@ -82,7 +83,7 @@ h1{font-size:29px;color:#f3c76b;margin-bottom:12px;letter-spacing:1px}
   <div class="members">📢 Telegram Channel</div>
   <a href="https://t.me/+NS4VPilejfFlNTU1"
      class="join-btn" target="_blank" rel="noopener">
-    ✈ JOIN TELEGRAM CHANNEL
+    ✈ JOIN ON TELEGRAM
   </a>
   <p class="telegram-text">Connect with us on Telegram</p>
   <div class="disclaimer">
@@ -92,5 +93,18 @@ h1{font-size:29px;color:#f3c76b;margin-bottom:12px;letter-spacing:1px}
   </div>
   <div class="footer">© 2026 GOPI ANNA (KING). All Rights Reserved.</div>
 </div>
+<script>
+/* Hold the jump to Telegram briefly so the pixel can finish sending the click */
+document.querySelector('.join-btn').addEventListener('click', function (e) {
+  /* Sent from here, so do not also add a Subscribe rule in Meta (it would count twice) */
+  if (window.fbq) fbq('track', 'Subscribe');
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  var link = this;
+  link.style.pointerEvents = 'none'; // a double tap must not count twice
+  setTimeout(function () { location.href = link.href; }, 600);
+  setTimeout(function () { link.style.pointerEvents = ''; }, 3000);
+});
+</script>
 </body>
 </html>
